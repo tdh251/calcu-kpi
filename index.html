@@ -1,46 +1,766 @@
 <!doctype html>
 <html lang="vi">
    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>My Landing Page</title>
-      <link rel="stylesheet" href="style.css" />
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="theme-color" content="#f4f7fc" />
+      <title>My KPI — Tính KPI nhanh</title>
+      <style>
+         :root {
+            --ink: #14213d;
+            --muted: #71809b;
+            --blue: #1769e8;
+            --line: #e5ebf5;
+            --shadow: 0 18px 50px rgba(31, 65, 120, 0.09);
+            font-family:
+               Inter,
+               ui-sans-serif,
+               system-ui,
+               -apple-system,
+               "Segoe UI",
+               sans-serif;
+         }
+         * {
+            box-sizing: border-box;
+         }
+         body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+               radial-gradient(circle at 8% 0%, #dceaff 0, transparent 28rem),
+               radial-gradient(
+                  circle at 100% 25%,
+                  #ece7ff 0,
+                  transparent 25rem
+               ),
+               #f4f7fc;
+            -webkit-font-smoothing: antialiased;
+         }
+         .page {
+            width: min(100% - 36px, 1040px);
+            margin: auto;
+            padding: 38px 0 30px;
+         }
+         .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 38px;
+            gap: 12px;
+         }
+         .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 20px;
+            font-weight: 850;
+            letter-spacing: -0.04em;
+         }
+         .mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: linear-gradient(145deg, #3188ff, #0756d5);
+            box-shadow: 0 8px 18px #1769e840;
+         }
+         .mark svg {
+            width: 23px;
+         }
+         .tag {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border: 1px solid #dce8fb;
+            border-radius: 99px;
+            background: #ffffffb8;
+            color: #54708f;
+            font-size: 12px;
+            font-weight: 700;
+         }
+         .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22b573;
+            box-shadow: 0 0 0 4px #22b57320;
+         }
+         .intro {
+            max-width: 650px;
+            margin-bottom: 27px;
+         }
+         .eyebrow {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+         }
+         .eyebrow:before {
+            content: "";
+            display: inline-block;
+            width: 22px;
+            height: 2px;
+            background: var(--blue);
+            vertical-align: middle;
+            margin-right: 8px;
+         }
+         h1 {
+            font-size: clamp(35px, 6vw, 54px);
+            line-height: 1.08;
+            letter-spacing: -0.055em;
+            margin: 0;
+            font-weight: 900;
+         }
+         h1 span {
+            color: var(--blue);
+         }
+         .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 540px;
+            margin: 14px 0 0;
+         }
+         .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+            gap: 20px;
+            align-items: stretch;
+         }
+         .panel {
+            border: 1px solid #dee7f5e6;
+            border-radius: 27px;
+            background: #ffffffeb;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+         }
+         .input-panel {
+            padding: 25px;
+         }
+         .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 21px;
+         }
+         .section-heading h2 {
+            font-size: 18px;
+            letter-spacing: -0.025em;
+            margin: 0;
+         }
+         .caption {
+            color: #8a97ac;
+            font-size: 12px;
+            font-weight: 650;
+         }
+         .fields {
+            display: grid;
+            gap: 13px;
+         }
+         .field {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            align-items: center;
+            gap: 13px;
+            min-height: 90px;
+            padding: 13px 15px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: #fff;
+            transition: 0.2s;
+         }
+         .field:focus-within {
+            border-color: #1769e88c;
+            box-shadow: 0 0 0 4px #1769e814;
+            transform: translateY(-1px);
+         }
+         .field-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+         }
+         .field-icon svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+         }
+         .even .field-icon {
+            color: #1769e8;
+            background: #eaf2ff;
+         }
+         .odd .field-icon {
+            color: #159b61;
+            background: #eaf8f1;
+         }
+         .mix .field-icon {
+            color: #7950d8;
+            background: #f1edff;
+         }
+         .hours .field-icon {
+            color: #53647e;
+            background: #eef2f8;
+         }
+         .field-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 5px;
+         }
+         .field label {
+            font-size: 14px;
+            font-weight: 800;
+            color: #263653;
+         }
+         .rate {
+            font-size: 11px;
+            color: #96a2b5;
+            font-weight: 650;
+            white-space: nowrap;
+         }
+         .input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+         }
+         input {
+            width: 100%;
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-size: 23px;
+            line-height: 1.25;
+            font-weight: 850;
+            letter-spacing: -0.035em;
+            font-variant-numeric: tabular-nums;
+         }
+         input::placeholder {
+            color: #c1cad8;
+         }
+         input::-webkit-outer-spin-button,
+         input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+         }
+         input[type="number"] {
+            -moz-appearance: textfield;
+         }
+         .unit {
+            color: #7d8ba2;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+         }
+         .result-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100%;
+            padding: 27px;
+            overflow: hidden;
+            color: #fff;
+            border: 0;
+            background:
+               radial-gradient(circle at 100% 0%, #ffffff33, transparent 13rem),
+               linear-gradient(145deg, #237cf0, #1264df 48%, #0849b7);
+            box-shadow: 0 22px 48px #115bca3d;
+         }
+         .result-panel:before,
+         .result-panel:after {
+            content: "";
+            position: absolute;
+            border: 1px solid #ffffff22;
+            border-radius: 50%;
+            pointer-events: none;
+         }
+         .result-panel:before {
+            width: 310px;
+            height: 310px;
+            right: -145px;
+            top: -155px;
+         }
+         .result-panel:after {
+            width: 230px;
+            height: 230px;
+            right: -105px;
+            top: -115px;
+         }
+         .result-content,
+         .result-bottom {
+            position: relative;
+            z-index: 1;
+         }
+         .result-label {
+            color: #ffffffc7;
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+         }
+         .result-title {
+            margin: 8px 0 0;
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: -0.025em;
+         }
+         .kpi-value {
+            margin: 28px 0 5px;
+            font-size: clamp(52px, 7vw, 76px);
+            line-height: 1;
+            letter-spacing: -0.065em;
+            font-weight: 950;
+            font-variant-numeric: tabular-nums;
+         }
+         .result-hint {
+            margin: 0;
+            color: #ffffffc7;
+            font-size: 13px;
+            line-height: 1.55;
+         }
+         .progress-block {
+            margin-top: 29px;
+         }
+         .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+            color: #ffffffd1;
+            font-size: 12px;
+            font-weight: 700;
+         }
+         .progress-track {
+            height: 9px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #ffffff35;
+         }
+         .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: #fff;
+            box-shadow: 0 0 14px #ffffff73;
+            transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+         }
+         .result-bottom {
+            margin-top: 35px;
+            padding-top: 18px;
+            border-top: 1px solid #ffffff38;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+         }
+         .equivalent-label {
+            color: #ffffffb8;
+            font-size: 11px;
+            font-weight: 700;
+         }
+         .equivalent-value {
+            margin-top: 4px;
+            font-size: 17px;
+            font-weight: 850;
+            font-variant-numeric: tabular-nums;
+         }
+         .reset {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 40px;
+            padding: 0 13px;
+            border: 1px solid #ffffff55;
+            border-radius: 12px;
+            color: #fff;
+            background: #ffffff20;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+         }
+         .reset:hover {
+            background: #ffffff35;
+         }
+         .reset:active {
+            transform: scale(0.97);
+         }
+         .reset svg {
+            width: 15px;
+            height: 15px;
+         }
+         .error {
+            min-height: 17px;
+            margin-top: 9px;
+            color: #ffe0e0;
+            font-size: 12px;
+            font-weight: 700;
+         }
+         .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 21px;
+            padding: 0 4px;
+            color: #8b98ac;
+            font-size: 11px;
+            line-height: 1.5;
+         }
+         .footer strong {
+            color: #64748b;
+         }
+         @media (max-width: 760px) {
+            .page {
+               width: min(100% - 28px, 520px);
+               padding: 24px 0;
+            }
+            .topbar {
+               margin-bottom: 30px;
+            }
+            .intro {
+               margin-bottom: 21px;
+            }
+            .subtitle {
+               font-size: 14px;
+            }
+            .workspace {
+               grid-template-columns: 1fr;
+               gap: 14px;
+            }
+            .input-panel {
+               padding: 20px;
+            }
+            .result-panel {
+               min-height: 295px;
+               padding: 23px;
+            }
+            .kpi-value {
+               font-size: 64px;
+               margin-top: 23px;
+            }
+            .footer {
+               flex-direction: column;
+               gap: 4px;
+            }
+         }
+         @media (max-width: 390px) {
+            .tag {
+               padding: 8px 10px;
+               font-size: 11px;
+            }
+            .brand {
+               font-size: 18px;
+            }
+            .field {
+               grid-template-columns: 39px minmax(0, 1fr);
+               gap: 10px;
+               padding: 12px;
+            }
+            .field-icon {
+               width: 39px;
+               height: 39px;
+            }
+            .field-top {
+               align-items: flex-start;
+               flex-direction: column;
+               gap: 2px;
+            }
+            .rate {
+               font-size: 10px;
+            }
+            input {
+               font-size: 21px;
+            }
+         }
+         @media (prefers-reduced-motion: reduce) {
+            *,
+            *:before,
+            *:after {
+               transition-duration: 0.01ms !important;
+               animation-duration: 0.01ms !important;
+            }
+         }
+      </style>
    </head>
    <body>
-      <header>
-         <div class="logo">MY BRAND</div>
-         <nav>
-            <a href="#home">Trang chủ</a>
-            <a href="#about">Giới thiệu</a>
-            <a href="#contact">Liên hệ</a>
-         </nav>
-      </header>
+      <main class="page">
+         <header class="topbar">
+            <div class="brand">
+               <div class="mark">
+                  <svg viewBox="0 0 24 24" fill="none">
+                     <path
+                        d="M4 19V13M10 19V8M16 19V4M22 19V10"
+                        stroke="currentColor"
+                        stroke-width="2.7"
+                        stroke-linecap="round"
+                     />
+                  </svg>
+               </div>
+               <span>My KPI</span>
+            </div>
+            <div class="tag"><span class="dot"></span>KPI Calculator</div>
+         </header>
 
-      <section class="hero" id="home">
-         <div class="hero-content">
-            <p class="subtitle">WELCOME TO MY WEBSITE</p>
-            <h1>Biến ý tưởng thành hiện thực</h1>
-            <p>
-               Đây là Landing Page đầu tiên của tôi. Đơn giản, hiện đại và dễ
-               dàng sử dụng.
+         <section class="intro">
+            <div class="eyebrow">Tính toán nhanh</div>
+            <h1>Tính KPI <span>hôm nay.</span></h1>
+            <p class="subtitle">
+               Nhập sản lượng và số giờ làm việc. Kết quả KPI sẽ được cập nhật
+               tự động theo định mức của bạn.
             </p>
-            <a href="#contact" class="btn">Khám phá ngay</a>
-         </div>
-      </section>
+         </section>
 
-      <section class="about" id="about">
-         <h2>Chúng tôi làm gì?</h2>
-         <p>
-            Chúng tôi giúp bạn biến những ý tưởng thành những sản phẩm tuyệt
-            vời.
-         </p>
-      </section>
+         <section class="workspace" aria-label="Công cụ tính KPI">
+            <div class="panel input-panel">
+               <div class="section-heading">
+                  <h2>Sản lượng & thời gian</h2>
+                  <span class="caption">Nhập số liệu</span>
+               </div>
+               <div class="fields">
+                  <div class="field even">
+                     <div class="field-icon">
+                        <svg viewBox="0 0 24 24">
+                           <path d="m3 8 9-5 9 5-9 5-9-5Z" />
+                           <path d="M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div class="field-top">
+                           <label for="even">Chẵn</label
+                           ><span class="rate">99 thùng / giờ</span>
+                        </div>
+                        <div class="input-wrap">
+                           <input
+                              id="even"
+                              type="number"
+                              min="0"
+                              step="1"
+                              inputmode="numeric"
+                              placeholder="0"
+                              value="0"
+                           /><span class="unit">thùng</span>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="field odd">
+                     <div class="field-icon">
+                        <svg viewBox="0 0 24 24">
+                           <path d="m12 3 7 4v8l-7 4-7-4V7l7-4Z" />
+                           <path d="m5 7 7 4 7-4M12 11v8" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div class="field-top">
+                           <label for="odd">Mix Lẻ thực tế</label
+                           ><span class="rate">240 Units / giờ</span>
+                        </div>
+                        <div class="input-wrap">
+                           <input
+                              id="odd"
+                              type="number"
+                              min="0"
+                              step="1"
+                              inputmode="numeric"
+                              placeholder="0"
+                              value="0"
+                           /><span class="unit">Units</span>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="field mix">
+                     <div class="field-icon">
+                        <svg viewBox="0 0 24 24">
+                           <path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z" />
+                           <path d="m4 6.5 8 4.5 8-4.5M12 11v9" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div class="field-top">
+                           <label for="mix">Mix Chẵn</label
+                           ><span class="rate">56,3 thùng / giờ</span>
+                        </div>
+                        <div class="input-wrap">
+                           <input
+                              id="mix"
+                              type="number"
+                              min="0"
+                              step="1"
+                              inputmode="numeric"
+                              placeholder="0"
+                              value="0"
+                           /><span class="unit">thùng</span>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="field hours">
+                     <div class="field-icon">
+                        <svg viewBox="0 0 24 24">
+                           <circle cx="12" cy="12" r="9" />
+                           <path d="M12 7v5l3.5 2" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div class="field-top">
+                           <label for="hours">Giờ làm việc</label
+                           ><span class="rate">Thời gian trong ngày</span>
+                        </div>
+                        <div class="input-wrap">
+                           <input
+                              id="hours"
+                              type="number"
+                              min="0.01"
+                              step="0.5"
+                              inputmode="decimal"
+                              placeholder="8"
+                              value="8"
+                           /><span class="unit">giờ</span>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
 
-      <section class="contact" id="contact">
-         <h2>Liên hệ với chúng tôi</h2>
-         <p>Email: hello@example.com</p>
-      </section>
+            <aside class="panel result-panel" aria-live="polite">
+               <div class="result-content">
+                  <div class="result-label">Kết quả của bạn</div>
+                  <div class="result-title">Hiệu suất KPI</div>
+                  <div class="kpi-value" id="kpiValue">0,00%</div>
+                  <p class="result-hint" id="resultHint">
+                     Nhập sản lượng để xem KPI của bạn.
+                  </p>
+                  <div class="progress-block">
+                     <div class="progress-meta">
+                        <span>Tiến độ KPI</span
+                        ><span id="progressText">0%</span>
+                     </div>
+                     <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                     </div>
+                  </div>
+                  <div class="error" id="errorMessage" role="alert"></div>
+               </div>
+               <div class="result-bottom">
+                  <div>
+                     <div class="equivalent-label">Giờ sản lượng quy đổi</div>
+                     <div class="equivalent-value" id="standardHours">
+                        0,00 giờ
+                     </div>
+                  </div>
+                  <button class="reset" id="resetButton" type="button">
+                     <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     >
+                        <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+                        <path d="M3 3v5h5" /></svg
+                     >Đặt lại
+                  </button>
+               </div>
+            </aside>
+         </section>
 
-      <footer>© 2026 My Brand. All rights reserved.</footer>
+         <footer class="footer">
+            <span
+               ><strong>Định mức:</strong> Chẵn 99 · Mix Lẻ 240 · Mix Chẵn
+               56,3</span
+            ><span>Không lưu dữ liệu · Tính toán trực tiếp trên thiết bị</span>
+         </footer>
+      </main>
+      <script>
+         const rates = { even: 99, odd: 240, mix: 56.3 };
+         const fields = {
+            even: document.getElementById("even"),
+            odd: document.getElementById("odd"),
+            mix: document.getElementById("mix"),
+            hours: document.getElementById("hours"),
+         };
+         const kpiValue = document.getElementById("kpiValue"),
+            resultHint = document.getElementById("resultHint"),
+            standardHours = document.getElementById("standardHours"),
+            progressFill = document.getElementById("progressFill"),
+            progressText = document.getElementById("progressText"),
+            errorMessage = document.getElementById("errorMessage");
+         const fmt = new Intl.NumberFormat("vi-VN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+         });
+         function val(input) {
+            const n = Number(input.value);
+            return Number.isFinite(n) && n >= 0 ? n : 0;
+         }
+         function calculate() {
+            const even = val(fields.even),
+               odd = val(fields.odd),
+               mix = val(fields.mix),
+               hours = Number(fields.hours.value);
+            if (!Number.isFinite(hours) || hours <= 0) {
+               kpiValue.textContent = "—";
+               resultHint.textContent = "Vui lòng nhập số giờ làm lớn hơn 0.";
+               standardHours.textContent = "—";
+               progressFill.style.width = "0%";
+               progressText.textContent = "—";
+               errorMessage.textContent = "Số giờ làm phải lớn hơn 0.";
+               return;
+            }
+            errorMessage.textContent = "";
+            const converted =
+               even / rates.even + odd / rates.odd + mix / rates.mix;
+            const kpi = (converted / hours) * 100;
+            kpiValue.textContent = fmt.format(kpi) + "%";
+            standardHours.textContent = fmt.format(converted) + " giờ";
+            if (kpi === 0)
+               resultHint.textContent = "Nhập sản lượng để xem KPI của bạn.";
+            else if (kpi < 100)
+               resultHint.textContent =
+                  "Bạn còn " +
+                  (100 - kpi).toLocaleString("vi-VN", {
+                     maximumFractionDigits: 2,
+                  }) +
+                  "% để đạt KPI 100%.";
+            else
+               resultHint.textContent =
+                  "Tuyệt vời! Bạn đã đạt mục tiêu KPI 100%.";
+            progressFill.style.width = Math.max(0, Math.min(kpi, 100)) + "%";
+            progressText.textContent = fmt.format(kpi) + "%";
+         }
+         Object.values(fields).forEach((input) => {
+            input.addEventListener("input", calculate);
+            input.addEventListener("change", calculate);
+         });
+         document
+            .getElementById("resetButton")
+            .addEventListener("click", () => {
+               fields.even.value = 0;
+               fields.odd.value = 0;
+               fields.mix.value = 0;
+               fields.hours.value = 8;
+               calculate();
+               fields.even.focus();
+            });
+         calculate();
+      </script>
    </body>
 </html>
